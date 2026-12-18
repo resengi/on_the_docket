@@ -1,0 +1,133 @@
+{
+  "app": "docket",
+  "version": "1.0",
+  "kind": "backup",
+  "exportedAt": "2026-12-01T09:00:00.000",
+  "labels": [
+    {
+      "id": "d0e2f438-0d6b-4869-8305-683096610171",
+      "name": "Home",
+      "colorValue": 4281558681,
+      "sortOrder": 0,
+      "createdAt": "2026-12-01T09:00:00.000"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "21e981e0-fbc6-4fc8-94bd-ac253bd49627",
+      "title": "Water the plants",
+      "description": "Balcony first",
+      "labelId": "d0e2f438-0d6b-4869-8305-683096610171",
+      "checklist": [
+        {
+          "id": "30b20e97-bb60-4feb-ad85-e9b1368c4b6a",
+          "text": "Balcony",
+          "sortOrder": 0
+        },
+        {
+          "id": "15ac24e8-b691-4a67-a4bc-9f4d105b387a",
+          "text": "Kitchen",
+          "sortOrder": 1
+        }
+      ],
+      "timing": {
+        "mode": "allDay",
+        "spanDays": 0
+      },
+      "schedule": {
+        "type": "recurring",
+        "startDate": "2026-11-23",
+        "recurrence": {
+          "pattern": {
+            "kind": "weekly",
+            "interval": 1,
+            "weekdays": [
+              1
+            ]
+          },
+          "end": {
+            "kind": "never"
+          },
+          "includeStartDate": false
+        },
+        "rules": [],
+        "pausedRanges": []
+      },
+      "reminders": [
+        {
+          "type": "dayOf",
+          "timeOfDayMinutes": 480
+        }
+      ],
+      "createdAt": "2026-12-01T09:00:00.000",
+      "updatedAt": "2026-12-01T09:00:00.000",
+      "archive": null
+    }
+  ],
+  "events": [
+    {
+      "id": "37ab646a-515a-4627-8863-05678c7c03a4",
+      "title": "Dentist",
+      "description": "Bring the forms",
+      "labelId": null,
+      "location": "Elm Street",
+      "timing": {
+        "mode": "timed",
+        "startMinutes": 600,
+        "durationMinutes": 45,
+        "zone": "Europe/London"
+      },
+      "schedule": {
+        "type": "oneOff",
+        "date": "2026-12-03",
+        "convertedFromId": null
+      },
+      "reminders": [
+        {
+          "type": "relative",
+          "minutesBefore": 30
+        }
+      ],
+      "createdAt": "2026-12-01T09:00:00.000",
+      "updatedAt": "2026-12-01T09:00:00.000",
+      "archive": null
+    }
+  ],
+  "taskOccurrences": [
+    {
+      "id": "d6222f21-ac97-47dd-a480-b6ac56af9a3f",
+      "definitionId": "21e981e0-fbc6-4fc8-94bd-ac253bd49627",
+      "anchorDate": "2026-11-30",
+      "isCancelled": false,
+      "origin": "recurring",
+      "intents": {},
+      "facts": {
+        "status": "completed",
+        "completedOn": "2026-12-01",
+        "note": "Done early",
+        "checklistState": [],
+        "occurrenceChecklistItems": []
+      },
+      "createdAt": "2026-12-01T09:00:00.000"
+    }
+  ],
+  "eventOccurrences": [],
+  "dayNotes": [
+    {
+      "id": "db039acd-9e8b-46a2-8ec5-1aa007bde31e",
+      "date": "2026-12-01",
+      "content": "A quiet day",
+      "timestamp": "2026-12-01T09:00:00.000"
+    }
+  ],
+  "trash": [
+    {
+      "id": "c360bf64-dd15-44cc-8061-f4a7a75b0f12",
+      "itemId": "8901e3e9-2804-4e32-99d0-634d2548fb28",
+      "kind": "task",
+      "title": "Return the library books",
+      "deletedAt": "2026-12-01T09:00:00.000",
+      "payload": "{\"items\":[{\"definition\":{\"id\":\"8901e3e9-2804-4e32-99d0-634d2548fb28\",\"title\":\"Return the library books\",\"description\":\"\",\"labelId\":null,\"checklist\":[],\"timing\":{\"mode\":\"allDay\",\"spanDays\":0},\"schedule\":{\"type\":\"oneOff\",\"date\":\"2026-11-20\",\"convertedFromId\":null},\"reminders\":[],\"createdAt\":\"2026-12-01T09:00:00.000\",\"updatedAt\":\"2026-12-01T09:00:00.000\",\"archive\":null},\"records\":[]}]}"
+    }
+  ]
+}

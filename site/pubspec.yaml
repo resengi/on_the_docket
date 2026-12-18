@@ -1,0 +1,24 @@
+name: docket_book
+description: "The On the Docket website's home page: its pages, drawn as a book that turns like paper."
+publish_to: 'none'
+version: 1.0.0
+
+environment:
+  sdk: ^3.14.3
+
+# Only Resengi's packages and Flutter's own. Versions are exact so every
+# build draws the same book.
+dependencies:
+  flutter:
+    sdk: flutter
+  page_turn_animation: 1.1.1
+  hand_drawn_toolkit: 0.6.1
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+
+flutter:
+  # The book draws no Material icons. Its fonts load from the site's own
+  # fonts/ folder at start-up (see _loadFonts); the bundle holds only
+  # Flutter's fallback font.
+  uses-material-design: false

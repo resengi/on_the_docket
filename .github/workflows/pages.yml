@@ -1,0 +1,62 @@
+# Builds the website in site/ with `flutter build web` and publishes what it
+# writes to site/build/web to GitHub Pages: the pages and files in site/web,
+# and the home page's book. 
+name: Website
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    # Only the Resengi-hosted repository publishes the site, never a fork.
+    if: github.repository_owner == 'resengi'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      # The Flutter the site is built with.
+      FLUTTER_VERSION: 3.50.3
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      # From Flutter's own repository.
+      - name: Install Flutter
+        run: |
+          git clone --depth 1 --branch "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - name: Build the site
+        working-directory: site
+        run: |
+          flutter pub get --enforce-lockfile
+          # --no-web-resources-cdn: CanvasKit and Flutter's fallback font are
+          # served from the site, never fetched from Google.
+          flutter build web --release --no-web-resources-cdn --no-source-maps
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site/build/web
+
+  # Only this job can publish, and it runs no code from the repository.
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

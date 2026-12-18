@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Vote on ideas
+    url: https://github.com/resengi/on_the_docket/discussions/categories/ideas
+    about: See what others have suggested, and vote for the ideas you'd like.
+  - name: Get help
+    url: https://docket.resengi.io/support
+    about: Questions, or anything you'd rather not post in public. The support page has the email address.

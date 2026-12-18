@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+<title>On the Docket: a private, hand-drawn planner</title>
+<meta name="description" content="A warm, hand-drawn planner. No account, no servers, no tracking. Free and open source.">
+<link rel="stylesheet" href="/book.css">
+<script>
+  // Scripts run: the book replaces the article (book.css). It also needs
+  // the window's width without its scrollbar.
+  document.documentElement.classList.add('js');
+  document.documentElement.style.setProperty('--vw', document.documentElement.clientWidth + 'px');
+</script>
+<script src="/book-host.js" defer></script>
+</head>
+<body class="home">
+<main class="home-book">
+
+<!-- The book's pages. Each <section> is one page, in order; the first is the
+     cover. Screen readers, search engines and visitors without JavaScript
+     read them as text, on a ruled sheet like the other pages'; with
+     JavaScript the book draws them. The markup each kind of page reads is in
+     site/README.md. -->
+<div class="book-source sheet" id="book-source">
+
+<section data-kind="cover" id="cover">
+  <h1>On the Docket</h1>
+  <img class="cover-icon" src="/images/icon-512.png" alt="The app's icon: a month on a paper calendar" width="96" height="96">
+  <p>A warm, hand-drawn planner that keeps your life to yourself.</p>
+</section>
+
+<section data-kind="text" id="contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#app">On the Docket</a></li>
+    <li><a href="#privacy">Simple Privacy Policy</a></li>
+    <li><a href="#faqs">FAQs</a></li>
+    <li><a href="#links">Links</a></li>
+  </ol>
+</section>
+
+<section data-kind="text" id="app" data-chapter="Chapter 1" data-tab="The app">
+  <h2>On the Docket</h2>
+  <p>On the Docket is a planner with the warm, hand-drawn look of a paper journal.</p>
+  <p>Your tasks and events sit on a monthly flip calendar, and each day opens on ruled paper. Set up repeating schedules and reminders, tick off checklists, keep notes for the day, sort things with labels, and build your own charts about where your time goes.</p>
+</section>
+
+<section data-kind="photo">
+  <figure><img src="/images/flip-calendar.jpg" alt="The app's month view for December 2026. Each day lists its tasks, with finished ones ticked and crossed out." width="736" height="1600" loading="lazy"><figcaption>Your month, on a flip calendar.</figcaption></figure>
+</section>
+
+<section data-kind="text" id="free">
+  <h2>Why it's free</h2>
+  <p>A planner shouldn't cost you a subscription, or your privacy. On the Docket has no servers to pay for and no data to sell, so it can simply be free: <strong>no ads, no subscription, no account.</strong></p>
+  <p>It's open source, too. The code is public under the Apache 2.0 licence, so anyone can read it, check what the app does and build it themselves.</p>
+</section>
+
+<section data-kind="text" id="privacy" data-chapter="Chapter 2" data-tab="Privacy">
+  <h2>Simple Privacy Policy</h2>
+  <ul>
+    <li><strong>I don't see your data.</strong> Your planner is stored on your phone, encrypted, and the app is designed not to send it anywhere.</li>
+    <li><strong>I can't access your data.</strong> The key that unlocks it is created and kept on your phone.</li>
+    <li><strong>I don't want your data.</strong> No account, no servers, no ads, no analytics and no tracking.</li>
+  </ul>
+  <a href="/privacy">Read the full privacy policy</a>
+</section>
+
+<section data-kind="photo">
+  <figure><img src="/images/recovery-key.jpg" alt="The app's recovery key screen, showing a sample key with buttons to save, share or copy it, and a switch to keep a copy in iCloud Keychain." width="736" height="1600" loading="lazy"><figcaption>Your recovery key: yours alone.</figcaption></figure>
+</section>
+
+<section data-kind="text" id="faqs" data-chapter="Chapter 3" data-tab="FAQs">
+  <h2>FAQs</h2>
+  <dl>
+    <dt>Do I need an account?</dt>
+    <dd>No. There's nothing to sign up for: open the app and start planning.</dd>
+    <dt>Can you see my planner?</dt>
+    <dd>No. Your planner is stored on your phone, encrypted, and the app works without the internet and is designed not to send it anywhere. The only way I'd see it is if you exported it and sent it to me yourself.</dd>
+  </dl>
+</section>
+
+<section data-kind="text">
+  <dl>
+    <dt>What's the recovery key?</dt>
+    <dd>A 28-character key the app shows you when you set it up. It opens your planner on a new phone, or from an encrypted backup. Keep it somewhere safe, like a password manager. You can see it again in Settings, under Privacy &amp; Security.</dd>
+    <dt>What if I get a new phone?</dt>
+    <dd>Restore your phone's backup as usual, then enter your recovery key once, when the app asks for it. If you keep a copy of the key in iCloud Keychain, the app usually won't need to ask.</dd>
+  </dl>
+</section>
+
+<section data-kind="text">
+  <dl>
+    <dt>What if I lose my phone and my key?</dt>
+    <dd>Then nobody can open your planner: not Apple, and not me. It's the other side of a key only you hold, so please keep it safe.</dd>
+    <dt>Does it sync between devices?</dt>
+    <dd>No. Your planner lives on one phone.</dd>
+  </dl>
+</section>
+
+<section data-kind="text">
+  <dl>
+    <dt>Can I export my planner?</dt>
+    <dd>Yes. An encrypted backup file needs your recovery key to open. A plain export can be read anywhere, so keep it somewhere safe.</dd>
+    <dt>Is it open source?</dt>
+    <dd>Yes, under the Apache 2.0 licence. The code is on GitHub for anyone to read. <a href="https://github.com/resengi/on_the_docket">See the code on GitHub</a></dd>
+  </dl>
+</section>
+
+<section data-kind="text">
+  <dl>
+    <dt>How do I report a bug or suggest a feature?</dt>
+    <dd>In the app, open Settings, then About, and choose Report a Problem or Request a Feature. <a href="/support">See the Support page</a></dd>
+  </dl>
+</section>
+
+<section data-kind="text" id="links" data-tab="Links">
+  <h2>Links</h2>
+  <a href="/privacy">Privacy policy</a>
+  <a href="/support">Support</a>
+  <a href="/feedback">Feedback</a>
+  <a href="https://github.com/resengi/on_the_docket">Source code</a>
+  <p class="note">Questions? See the Support page.</p>
+</section>
+
+</div>
+
+<div class="book" data-state="waiting" hidden>
+  <div class="book-stage">
+    <div class="book-frame">
+      <div class="book-body">
+        <!-- Shown until the book has loaded, in the same spot as its cover. -->
+        <div class="book-cover-html" aria-hidden="true">
+          <div class="cv"><div class="cv-frame">
+            <div class="cv-label">
+              <p class="cv-title">On the Docket</p>
+              <span class="cv-line"></span>
+              <p class="cv-sub">A warm, hand-drawn planner that keeps your life to yourself.</p>
+            </div>
+            <div class="cv-plate"><img src="/images/icon-512.png" alt=""></div>
+          </div></div>
+        </div>
+        <div class="book-tabs" role="group" aria-label="Chapters"></div>
+      </div>
+    </div>
+    <!-- Flutter draws here: an area wider and taller than the book, so a
+         lifted page and its shadow are never cut off at the book's edges. -->
+    <div class="book-host" data-book-host data-book-base="/" data-font-base="/fonts/" aria-hidden="true"></div>
+  </div>
+  <div class="book-controls">
+    <button type="button" class="book-prev" aria-label="Previous page" aria-disabled="true">&#8249;</button>
+    <span class="book-pos" role="status">Cover</span>
+    <button type="button" class="book-next" aria-label="Next page" aria-disabled="true">&#8250;</button>
+  </div>
+  <!-- The same pages as plain text, for anyone who'd rather not read a
+       book (book-host.js). -->
+  <p class="book-alt"><button type="button" class="book-text">Read as text</button></p>
+</div>
+
+<nav aria-label="Pages">
+  <ul class="links">
+    <li><a href="/privacy">Privacy policy</a></li>
+    <li><a href="/support">Support</a></li>
+    <li><a href="/feedback">Feedback</a></li>
+    <li><a href="https://github.com/resengi/on_the_docket">Source code</a></li>
+  </ul>
+</nav>
+
+</main>
+<footer>
+<p>The app is designed not to send your planner anywhere. This website uses no cookies, analytics or trackers.</p>
+<p>Open-sourced by <a href="https://resengi.io">Resengi</a>.</p>
+</footer>
+</body>
+</html>
