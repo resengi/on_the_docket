@@ -1,0 +1,151 @@
+/* On the Docket website. Its fonts are its own (fonts/, SIL Open Font
+   License): nothing loads from another site, and nothing tracks anyone. */
+@font-face { font-family: Mali; src: url(/fonts/Mali-Regular.ttf) format("truetype"); font-display: swap; }
+@font-face { font-family: Mali; src: url(/fonts/Mali-SemiBold.ttf) format("truetype"); font-weight: 600; font-display: swap; }
+@font-face { font-family: Gaegu; src: url(/fonts/Gaegu-Regular.ttf) format("truetype"); font-display: swap; }
+@font-face { font-family: Gaegu; src: url(/fonts/Gaegu-Bold.ttf) format("truetype"); font-weight: 700; font-display: swap; }
+
+/* The app's colours (lib/core/constants/app_colors.dart), with its taupe
+   and red darkened for text so they meet WCAG AA on the sand and the cream.
+   The site has one look, light, whatever the visitor's system setting. */
+:root {
+  color-scheme: light;
+  --paper: #f5efe0;        /* the app's warm sand */
+  --card: #fffdf7;         /* the app's cream cards */
+  --ink: #2b2320;          /* the app's warm ink */
+  --muted: #78695c;        /* the app's taupe, darkened for text */
+  --rule: #e0d5c5;         /* the app's ruled lines */
+  --rule-strong: #d1c7b8;  /* the app's borders */
+  --accent: #ac4f45;       /* the app's red, darkened for text */
+  --accent-deco: #c85c51;  /* the app's red, for large type and lines */
+  /* The widest the pages' content gets, and the space at its sides. */
+  --page-width: 48rem;
+  --gutter: 1.25rem;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.65 Mali, ui-rounded, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  overflow-x: clip;
+}
+main, header, footer { max-width: 42rem; margin: 0 auto; padding: 0 var(--gutter); }
+main { padding-top: 1rem; padding-bottom: 2rem; }
+h1, h2 { font-family: Gaegu, "Comic Sans MS", cursive; font-weight: 700; }
+strong, b, th { font-weight: 600; }
+a { color: var(--accent); text-underline-offset: .15em; }
+/* Keyboard focus, everywhere: a ring in the text colour. */
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+a:focus-visible { border-radius: 2px; }
+footer { padding-top: 1rem; padding-bottom: 2.5rem; color: var(--muted); font-size: .9rem; text-align: center; }
+
+/* The home page: the book, its links and the footer, nothing else. */
+.home main { max-width: none; padding-top: .5rem; }
+.home .links { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.5rem; margin: 1.75rem auto 0; padding: 0; list-style: none; }
+.home .links a { font-weight: 600; }
+
+/* The other pages (privacy, support, feedback, page not found): a top bar,
+   then the page on a ruled sheet of cream paper. Plain HTML and CSS: the
+   book's Flutter is only on the home page. */
+.sheet-page { display: flex; flex-direction: column; min-height: 100vh; }
+.sheet-page main, .sheet-page header, .sheet-page footer { max-width: var(--page-width); width: 100%; }
+
+/* The top bar: the name leads home. The four links sit beside it on wide
+   screens and in a menu on narrow ones. */
+.bar { max-width: var(--page-width); width: 100%; padding-top: 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.bar .brand {
+  display: inline-flex; align-items: center; gap: .6rem;
+  padding: .3rem .85rem .3rem .3rem; border: 1.5px solid var(--rule-strong); border-radius: 4px;
+  background: var(--card); white-space: nowrap; text-decoration: none;
+  font: 700 1.45rem/1 Gaegu, "Comic Sans MS", cursive; color: var(--ink);
+}
+.bar .brand span { text-decoration: underline 2.5px var(--accent-deco); text-underline-offset: .2em; }
+.bar .brand:hover { border-color: var(--accent-deco); }
+.bar .brand img { display: block; width: 32px; height: 32px; border-radius: 7px; }
+.bar-links { display: flex; gap: 1.25rem; font-size: .95rem; white-space: nowrap; }
+.bar-links a, .menu a { font-weight: 600; text-decoration: none; }
+.bar-links a:hover, .menu a:hover { text-decoration: underline; }
+/* The menu is the browser's own <details>, so it works without JavaScript
+   (menu.js only closes it on Escape or a click elsewhere). */
+.menu { display: none; position: relative; }
+.menu summary {
+  list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: .5rem;
+  min-height: 44px; padding: 0 1rem; border: 1.5px solid var(--rule-strong); border-radius: 4px;
+  background: var(--card); font-weight: 600; color: var(--ink);
+}
+.menu summary::-webkit-details-marker { display: none; }
+.menu summary::after {
+  content: ""; width: .45rem; height: .45rem; border: solid var(--ink); border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.menu[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.menu ul {
+  position: absolute; right: 0; top: calc(100% + .5rem); z-index: 1; min-width: 13rem;
+  margin: 0; padding: .35rem 0; list-style: none; background: var(--card);
+  border: 1px solid var(--rule-strong); border-radius: 4px; box-shadow: 0 10px 28px rgba(43,35,32,.12);
+}
+.menu li a { display: flex; align-items: center; min-height: 44px; padding: 0 1.1rem; }
+.menu li + li a { border-top: 1px solid var(--rule); }
+@media (max-width: 51.99rem) {
+  .bar-links { display: none; }
+  .menu { display: block; }
+}
+
+/* The sheet: cream paper ruled every row, with every line of text on a rule.
+   Each line of the title takes two rows and its short red underline one
+   more, with paper over the rules among them. */
+.sheet-page main { padding-top: 1.5rem; flex: 1 0 auto; }
+.sheet {
+  --row: 28px;
+  line-height: var(--row);
+  padding: var(--row) 2.5rem;
+  border: 1px solid var(--rule-strong); border-radius: 4px;
+  background: repeating-linear-gradient(to bottom, transparent 0 calc(var(--row) - 1px), var(--rule) calc(var(--row) - 1px) var(--row)) content-box, var(--card);
+  box-shadow: 0 1px 2px rgba(43,35,32,.05), 0 10px 28px rgba(43,35,32,.07);
+}
+.sheet h1 {
+  position: relative; margin: 0; padding-bottom: var(--row); font-size: 2.75rem; line-height: calc(var(--row) * 2);
+  background: linear-gradient(var(--card), var(--card)) top / 100% calc(100% - 3px) no-repeat;
+}
+/* The underline sits in the row under the title's last line. */
+.sheet h1::after {
+  content: ""; position: absolute; left: 0; bottom: calc(var(--row) - 11px);
+  width: 4.5rem; height: 3px; border-radius: 2px; background: var(--accent-deco);
+}
+/* Everything below keeps to whole rows: no borders or padding that aren't
+   a multiple of the row. */
+.sheet p, .sheet ul, .sheet ol, .sheet dl, .sheet table { margin: 0 0 var(--row); }
+/* A section heading: two blank rows above it (margins collapse), its text
+   on the next. */
+.sheet h2 { font-size: 1.6rem; line-height: var(--row); margin: calc(var(--row) * 2) 0 0; }
+.sheet ul, .sheet ol { padding-left: 1.4rem; }
+.sheet li { margin: 0; }
+.sheet dt { font-weight: 600; }
+.sheet dd { margin: 0 0 var(--row); }
+.sheet dd:last-child { margin-bottom: 0; }
+/* A table: no lines of its own (the rules separate its lines), a blank row
+   under each row of cells. */
+.sheet table { width: 100%; border-collapse: collapse; }
+.sheet th, .sheet td { text-align: left; vertical-align: top; padding: 0 1.25rem var(--row) 0; }
+.sheet th:last-child, .sheet td:last-child { padding-right: 0; }
+.sheet tbody tr:last-child td { padding-bottom: 0; }
+.sheet > :last-child { margin-bottom: 0; }
+.sheet-page footer { padding-top: 1.5rem; }
+@media (max-width: 40rem) {
+  .sheet { padding: var(--row) 1.25rem; }
+  .sheet h1 { font-size: 2.3rem; }
+  .bar .brand { font-size: 1.3rem; }
+}
+/* The narrowest phones: keep the name and the menu on one line. */
+@media (max-width: 23rem) {
+  .bar { gap: .5rem; }
+  .bar .brand { font-size: 1.15rem; gap: .45rem; padding-right: .6rem; }
+  .bar .brand img { width: 28px; height: 28px; border-radius: 6px; }
+  .menu summary { padding: 0 .75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

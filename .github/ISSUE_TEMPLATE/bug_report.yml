@@ -1,0 +1,48 @@
+name: Report a problem
+description: Something in On the Docket doesn't work as it should.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this. **Posts here are public**, so please leave out anything private from your planner.
+        For a security problem, don't post here: use **Report a vulnerability** on the Security tab, or email onthedocketapp@gmail.com.
+  # The app fills in the two fields below (lib/core/constants/links.dart).
+  # Keep their ids as they are.
+  - type: input
+    id: app-version
+    attributes:
+      label: App version
+      description: As Settings → About shows it, version (build).
+    validations:
+      required: true
+  - type: input
+    id: os-version
+    attributes:
+      label: Phone software version
+      placeholder: iOS 26.2
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Phone model
+      placeholder: iPhone 16
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can it be repeated?
+      description: The steps that lead to it, if you know them.
+      placeholder: |
+        1. Open …
+        2. Tap …
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?

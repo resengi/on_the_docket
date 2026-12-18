@@ -1,0 +1,32 @@
+name: Request a feature
+description: An idea that would make On the Docket better for you.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the idea. To see what others have suggested, and vote, visit the [ideas discussions](https://github.com/resengi/on_the_docket/discussions/categories/ideas).
+        On the Docket is designed to work without the internet or an account, so ideas that need either won't fit.
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What would it help you do?
+      description: The problem behind the idea helps more than the solution.
+  # The app fills in the two fields below (lib/core/constants/links.dart).
+  # Keep their ids as they are.
+  - type: input
+    id: app-version
+    attributes:
+      label: App version
+      description: As Settings → About shows it, version (build).
+  - type: input
+    id: os-version
+    attributes:
+      label: Phone software version
+      placeholder: iOS 26.2

@@ -1,0 +1,144 @@
+name: docket
+description: "A private planner with the warm feel of a paper journal."
+publish_to: 'none'
+version: 1.0.0+25
+
+environment:
+  sdk: ^3.10.8
+  flutter: ">=3.50.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.12.0
+  cupertino_ui: ^1.1.7
+
+  # UI, recurrence and analytics packages
+  page_turn_animation: ^1.1.1
+  flip_calendar: ^0.4.0
+  hand_drawn_toolkit: ^0.6.1
+  recurrence_kit: ^0.3.0
+  analytics_toolkit: ^0.2.1
+  hand_drawn_analytics: ^0.2.0
+
+  # Storage (Drift on SQLite3MultipleCiphers, see hooks below)
+  drift: ^2.36.0
+  sqlite3: ^3.9.3
+  path_provider: ^2.1.6
+
+  # Security
+  local_auth: ^3.0.3
+
+  # State management
+  provider: ^6.1.5+1
+
+  # Utilities
+  uuid: ^4.5.3
+  collection: ^1.19.1
+  intl: ^0.20.2
+  file_picker: ^13.4.1
+
+  # Notifications
+  flutter_local_notifications: ^23.0.4
+  timezone: ^0.11.0
+  flutter_timezone: ^5.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^6.0.0
+  build_runner: ^2.15.0
+  drift_dev: ^2.36.0
+
+  # tool/check_no_network.dart
+  analyzer: ^14.7.0
+  package_config: ^3.0.0
+  yaml: ^3.1.4
+
+# The database is encrypted: package:sqlite3 bundles the
+# SQLite3MultipleCiphers build instead of plain SQLite.
+hooks:
+  user_defines:
+    sqlite3:
+      source: sqlite3mc
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/fonts/Nunito-OFL.txt
+    - assets/fonts/PlayfairDisplay-OFL.txt
+    - assets/fonts/ShantellSans-OFL.txt
+    - assets/fonts/Mali-OFL.txt
+    - assets/fonts/PlaypenSans-OFL.txt
+    - assets/fonts/Gaegu-OFL.txt
+
+  fonts:
+    - family: Nunito
+      fonts:
+        - asset: assets/fonts/Nunito-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Nunito-Italic.ttf
+          weight: 400
+          style: italic
+        - asset: assets/fonts/Nunito-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Nunito-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Nunito-Bold.ttf
+          weight: 700
+    - family: PlayfairDisplay
+      fonts:
+        - asset: assets/fonts/PlayfairDisplay-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/PlayfairDisplay-Italic.ttf
+          weight: 400
+          style: italic
+        - asset: assets/fonts/PlayfairDisplay-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/PlayfairDisplay-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/PlayfairDisplay-Bold.ttf
+          weight: 700
+    - family: ShantellSans
+      fonts:
+        - asset: assets/fonts/ShantellSans-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/ShantellSans-Italic.ttf
+          weight: 400
+          style: italic
+        - asset: assets/fonts/ShantellSans-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/ShantellSans-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/ShantellSans-Bold.ttf
+          weight: 700
+    - family: Mali
+      fonts:
+        - asset: assets/fonts/Mali-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Mali-Italic.ttf
+          weight: 400
+          style: italic
+        - asset: assets/fonts/Mali-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Mali-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Mali-Bold.ttf
+          weight: 700
+    - family: PlaypenSans
+      fonts:
+        - asset: assets/fonts/PlaypenSans-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/PlaypenSans-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/PlaypenSans-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/PlaypenSans-Bold.ttf
+          weight: 700
+    - family: Gaegu
+      fonts:
+        - asset: assets/fonts/Gaegu-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Gaegu-Bold.ttf
+          weight: 700
