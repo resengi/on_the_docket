@@ -27,6 +27,7 @@ This repository holds the app's source code and its website.
 - The planner's database is encrypted with ChaCha20-Poly1305 (SQLite3MultipleCiphers). Its key is derived from a recovery key that the app creates on first launch and keeps in the phone's secure storage: on iPhone, the Keychain, with an optional copy in iCloud Keychain. The code is in `lib/data/security/`.
 - Full backups are encrypted by default, with the same recovery key. Plain-text exports and clipboard copies come after a warning, which the user can turn off.
 - The app is designed to make no network requests. At launch it installs a guard in its main isolate (`lib/shared/services/network_guard.dart`) that refuses `HttpClient`, `Socket.connect`, `Socket.startConnect` and `ServerSocket.bind`; other socket APIs and other isolates aren't covered by it. `tool/check_no_network.sh` checks the Dart code the app ships, its packages' included, for the networking APIs and packages it lists. Native code is outside both.
+- Where iOS indicates that a law may require it, the app asks iOS for the user's age range with Apple's Declared Age Range (iOS 26.2 or later). It keeps only what the check found, in memory, and turns off About's contact and feedback links for anyone who may be under 13, and while it can't get an age range where a law may require one. The code is in `lib/shared/services/age_check.dart`.
 
 ## The repository
 
@@ -39,7 +40,7 @@ This repository holds the app's source code and its website.
 | `drift_schemas/` | A snapshot of each database schema version, which the migration test checks against |
 | `tool/` | The no-network check |
 | `site/` | The website, docket.resengi.io (see [`site/README.md`](site/README.md)) |
-| `.github/` | The issue forms, the pull request template and the workflow that publishes the website |
+| `.github/` | The issue forms, the pull request template, and the workflows that check the app and publish the website |
 
 ## Building and testing
 

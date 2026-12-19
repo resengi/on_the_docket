@@ -1,7 +1,7 @@
 name: docket
 description: "A private planner with the warm feel of a paper journal."
 publish_to: 'none'
-version: 1.0.0+25
+version: 1.0.0+26
 
 environment:
   sdk: ^3.10.8

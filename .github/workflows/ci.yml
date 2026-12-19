@@ -1,0 +1,55 @@
+# Analyzes and tests the app, and runs the no-network check, on every push to
+# main and every pull request. The generated code is not committed, so each
+# job generates what it needs first.
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    name: Analyze
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/flutter
+      - run: flutter pub get --enforce-lockfile
+      - run: dart run build_runner build
+      - run: dart run drift_dev schema generate drift_schemas/ test/drift/generated/
+      - run: flutter analyze
+
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/flutter
+      - run: flutter pub get --enforce-lockfile
+      - run: dart run build_runner build
+      - run: dart run drift_dev schema generate drift_schemas/ test/drift/generated/
+      - run: flutter test
+
+  no-network:
+    name: No-network check
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/flutter
+      - run: flutter pub get --enforce-lockfile
+      - run: dart run build_runner build
+      - run: tool/check_no_network.sh

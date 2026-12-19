@@ -26,10 +26,10 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
-	<key>UIApplicationSupportsIndirectInputEvents</key>
-	<true/>
-	<key>UILaunchStoryboardName</key>
-	<string>LaunchScreen</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>On the Docket uses Face ID to unlock the app and to protect your recovery key.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>On the Docket never reads your photos. It opens only the backup and export files you pick.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
@@ -49,15 +49,15 @@
 			</array>
 		</dict>
 	</dict>
+	<key>UIApplicationSupportsIndirectInputEvents</key>
+	<true/>
+	<key>UILaunchStoryboardName</key>
+	<string>LaunchScreen</string>
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
 		<string>UIInterfaceOrientationPortraitUpsideDown</string>
 	</array>
-	<key>NSFaceIDUsageDescription</key>
-	<string>On the Docket uses Face ID to unlock the app and to protect your recovery key.</string>
-	<key>NSPhotoLibraryUsageDescription</key>
-	<string>On the Docket never reads your photos. It opens only the backup and export files you pick.</string>
 	<key>UTExportedTypeDeclarations</key>
 	<array>
 		<dict>

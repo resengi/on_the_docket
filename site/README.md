@@ -17,7 +17,7 @@ The fonts in `web/fonts/` are Latin subsets of Gaegu and Mali, the faces the app
 
 ## Building
 
-You need Flutter at the version `FLUTTER_VERSION` names in `.github/workflows/pages.yml`. From `site/`:
+You need Flutter at the version `FLUTTER_VERSION` names in `.github/actions/flutter/action.yml`. From `site/`:
 
 ```bash
 flutter pub get
@@ -30,7 +30,7 @@ To preview it, serve `build/web/` with any static file server. Links like `/priv
 
 ## Publishing
 
-`.github/workflows/pages.yml` builds the site the same way and publishes `build/web/` to GitHub Pages, on a push to `main` that changes `site/` or the workflow, or when run by hand. It runs only in the `resengi` repository, never in a fork. The custom domain is set in the repository's Pages settings.
+`.github/workflows/pages.yml` builds the site the same way and publishes `build/web/` to GitHub Pages, on a push to `main` that changes `site/`, the workflow or the Flutter action it uses (`.github/actions/flutter/`), or when run by hand. It runs only in the `resengi` repository, never in a fork. The custom domain is set in the repository's Pages settings.
 
 The app links to `/privacy`, `/support` and `/feedback`, so those pages keep their file names. GitHub Pages shows `404.html` for any address it doesn't have; its script sends those three addresses with a trailing slash (`/privacy/`) on to the address without it.
 

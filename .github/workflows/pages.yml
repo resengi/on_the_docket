@@ -9,6 +9,7 @@ on:
     paths:
       - 'site/**'
       - '.github/workflows/pages.yml'
+      - '.github/actions/flutter/**'
   workflow_dispatch:
 
 permissions: {}
@@ -24,18 +25,11 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-    env:
-      # The Flutter the site is built with.
-      FLUTTER_VERSION: 3.50.3
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      # From Flutter's own repository.
-      - name: Install Flutter
-        run: |
-          git clone --depth 1 --branch "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
-          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - uses: ./.github/actions/flutter
       - name: Build the site
         working-directory: site
         run: |
