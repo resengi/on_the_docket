@@ -29,10 +29,41 @@ final class AppInfo {
   String get osLabel => '$osName $osVersion';
 }
 
-/// The app's own native code, in `DocketPlatform.swift` and
-/// `MainActivity.kt`: the app's version, a clock the user can't set, the
-/// system share sheet, links opened in other apps, and what the app hides
-/// as it leaves the foreground.
+/// What Apple's age check answered: see [PlatformBridge.requestAgeRange].
+sealed class AgeRangeReply {
+  const AgeRangeReply();
+}
+
+/// The system didn't indicate that the app must ask for the person's age
+/// range, so it was asked nothing more.
+final class AgeRangeNotRequired extends AgeRangeReply {
+  const AgeRangeNotRequired();
+}
+
+/// The system is older than Apple's age check (before iOS 26.2), so it
+/// can't indicate whether the app must ask, and was asked nothing more.
+final class AgeRangeUnavailable extends AgeRangeReply {
+  const AgeRangeUnavailable();
+}
+
+/// The person declined to share their age range.
+final class AgeRangeDeclined extends AgeRangeReply {
+  const AgeRangeDeclined();
+}
+
+/// The person shared an age range.
+final class AgeRangeShared extends AgeRangeReply {
+  const AgeRangeShared({required this.lowerBound});
+
+  /// The youngest age in the range; null when the range starts below the
+  /// lowest age gate.
+  final int? lowerBound;
+}
+
+/// The app's own native code, in `DocketPlatform.swift`: the app's
+/// version, a clock the user can't set, the system share sheet, links
+/// opened in other apps, what the app hides as it leaves the foreground,
+/// and Apple's age check.
 ///
 /// A call the native code refuses, or answers without what it asks for,
 /// throws a [PlatformException].
@@ -113,4 +144,29 @@ abstract final class PlatformBridge {
     'coverAppSwitcher': coverAppSwitcher,
     'closeSheets': closeSheets,
   });
+
+  /// Apple's age check: asks the system whether a law where the person is
+  /// requires apps to ask for their age range and, only when it indicates
+  /// so, asks for it. [ageGates], one to three ages in increasing order,
+  /// divide the ranges the person can share; the system may use other ages
+  /// where a law sets its own. The system may show its own sheet over the
+  /// app to answer.
+  static Future<AgeRangeReply> requestAgeRange(List<int> ageGates) async {
+    final reply = await _channel.invokeMapMethod<String, Object?>(
+      'requestAgeRange',
+      {'ageGates': ageGates},
+    );
+    return switch ((reply?['status'], reply?['lowerBound'])) {
+      ('notRequired', _) => const AgeRangeNotRequired(),
+      ('unavailable', _) => const AgeRangeUnavailable(),
+      ('declined', _) => const AgeRangeDeclined(),
+      ('shared', final int? lowerBound) => AgeRangeShared(
+        lowerBound: lowerBound,
+      ),
+      _ => throw PlatformException(
+        code: 'bad-reply',
+        message: 'requestAgeRange returned no known answer.',
+      ),
+    };
+  }
 }

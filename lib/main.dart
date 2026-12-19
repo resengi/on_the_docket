@@ -12,6 +12,7 @@ import 'data/security/recovery_key_store.dart';
 import 'data/services/notification_service.dart';
 import 'providers/notification_provider.dart';
 import 'shared/navigation/notification_tap_router.dart';
+import 'shared/services/age_check.dart';
 import 'shared/services/app_lock.dart';
 import 'shared/services/backup_files.dart';
 import 'shared/services/network_guard.dart';
@@ -71,6 +72,10 @@ void main() async {
   await root.launch();
 
   runApp(
-    DocketRoot(controller: root, notificationProvider: notificationProvider),
+    DocketRoot(
+      controller: root,
+      notificationProvider: notificationProvider,
+      ageCheck: AgeCheck(),
+    ),
   );
 }

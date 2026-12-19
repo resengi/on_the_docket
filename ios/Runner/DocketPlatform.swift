@@ -1,10 +1,11 @@
+import DeclaredAgeRange
 import Flutter
 import UIKit
 
 /// The app's own platform channel: the app's version, a clock the user
-/// can't set, the system share sheet, links opened in other apps, and what
-/// the app hides as it leaves the foreground. The Dart side is
-/// `lib/shared/services/platform_bridge.dart`.
+/// can't set, the system share sheet, links opened in other apps, what the
+/// app hides as it leaves the foreground, and Apple's age check. The Dart
+/// side is `lib/shared/services/platform_bridge.dart`.
 final class DocketPlatform: NSObject, FlutterPlugin {
   private static let channelName = "io.resengi.docket/platform"
 
@@ -33,6 +34,8 @@ final class DocketPlatform: NSObject, FlutterPlugin {
       openUrl(call.arguments, result: result)
     case "setLeavingBehaviour":
       setLeavingBehaviour(call.arguments, result: result)
+    case "requestAgeRange":
+      requestAgeRange(call.arguments, result: result)
     default:
       result(FlutterMethodNotImplemented)
     }
@@ -120,6 +123,26 @@ final class DocketPlatform: NSObject, FlutterPlugin {
     result(nil)
   }
 
+  /// Apple's age check. Answers `unavailable` on a system older than the
+  /// check (before iOS 26.2); otherwise see `ageRange(gates:)`.
+  private func requestAgeRange(_ arguments: Any?, result: @escaping FlutterResult) {
+    guard
+      let arguments = arguments as? [String: Any],
+      let gates = arguments["ageGates"] as? [Int],
+      (1...3).contains(gates.count)
+    else {
+      result(Self.badArguments("requestAgeRange"))
+      return
+    }
+    guard #available(iOS 26.2, *) else {
+      result(["status": "unavailable"])
+      return
+    }
+    Task { @MainActor in
+      result(await DocketPlatform.ageRange(gates: gates))
+    }
+  }
+
   /// The view controller at the top of the foreground window's
   /// presentation stack.
   private static func topViewController() -> UIViewController? {
@@ -136,6 +159,67 @@ final class DocketPlatform: NSObject, FlutterPlugin {
 
   private static func badArguments(_ method: String) -> FlutterError {
     FlutterError(code: "bad-arguments", message: "Invalid arguments for \(method).", details: nil)
+  }
+}
+
+@available(iOS 26.2, *)
+extension DocketPlatform {
+  /// Asks the system whether a law where the person is requires apps to
+  /// ask for their age range: on iOS 26.4 and later, whether the
+  /// regulatory features it requires include the age range; before, whether
+  /// the person is eligible for age features. Answers `notRequired` when
+  /// the system doesn't indicate that the app must ask for the person's
+  /// age range. Only when it indicates so, asks for the age range, with
+  /// `gates` dividing the ranges, from a sheet over the app: answers
+  /// `declined`, or `shared` with the range's `lowerBound`, absent when the
+  /// range starts below the lowest gate. Answers a FlutterError when the
+  /// system refuses or can't finish.
+  @MainActor
+  fileprivate static func ageRange(gates: [Int]) async -> Any {
+    let service = AgeRangeService.shared
+    do {
+      let required: Bool
+      if #available(iOS 26.4, *) {
+        required = try await service.requiredRegulatoryFeatures
+          .contains(.declaredAgeRangeRequired)
+      } else {
+        required = try await service.isEligibleForAgeFeatures
+      }
+      guard required else {
+        return ["status": "notRequired"]
+      }
+      guard let presenter = topViewController() else {
+        return FlutterError(
+          code: "no-window",
+          message: "No window is showing to present the age check from.",
+          details: nil
+        )
+      }
+      let response = try await service.requestAgeRange(
+        ageGates: gates[0],
+        gates.dropFirst().first,
+        gates.dropFirst(2).first,
+        in: presenter
+      )
+      switch response {
+      case .declinedSharing:
+        return ["status": "declined"]
+      case .sharing(let range):
+        var reply: [String: Any] = ["status": "shared"]
+        if let lowerBound = range.lowerBound {
+          reply["lowerBound"] = lowerBound
+        }
+        return reply
+      @unknown default:
+        return FlutterError(
+          code: "age-check-failed",
+          message: "The age check gave an answer this app doesn't know.",
+          details: nil
+        )
+      }
+    } catch {
+      return FlutterError(code: "age-check-failed", message: "\(error)", details: nil)
+    }
   }
 }
 

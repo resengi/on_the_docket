@@ -7,18 +7,15 @@ import 'package:docket/data/models/user_settings.dart';
 import 'package:docket/data/repositories/settings_repository.dart';
 import 'package:docket/data/security/database_vault.dart';
 import 'package:docket/data/security/recovery_key.dart';
-import 'package:docket/shared/navigation/notification_tap_router.dart';
 import 'package:docket/shared/services/app_lock.dart';
 import 'package:docket/shared/services/device_owner_check.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:timezone/data/latest_all.dart' as tz;
 
 import 'support/damaged_file.dart';
-import 'support/fake_notification_service.dart';
 import 'support/fake_recovery_key_store.dart';
+import 'support/test_root.dart';
 
 void main() {
   final binding = TestWidgetsFlutterBinding.ensureInitialized();
@@ -43,18 +40,7 @@ void main() {
     document,
   );
 
-  setUpAll(() {
-    // The planner reads the device's zone, which loading the zone database
-    // sets to UTC.
-    tz.initializeTimeZones();
-    // The planner's notification taps reach the Android plugin, whose
-    // launch details say no notification launched the app.
-    AndroidFlutterLocalNotificationsPlugin.registerWith();
-    binding.defaultBinaryMessenger.setMockMethodCallHandler(
-      const MethodChannel('dexterous.com/flutter/local_notifications'),
-      (_) async => null,
-    );
-  });
+  setUpAll(() => prepareLaunches(binding));
 
   /// A root controller as the app starts, on the test's directory and key
   /// store.
@@ -64,14 +50,7 @@ void main() {
       clock: () async => elapsed,
     );
     addTearDown(lock.dispose);
-    final notifications = FakeNotificationService();
-    return RootController(
-      vault: DatabaseVault(directory: directory, keyStore: store),
-      keyStore: store,
-      notificationService: notifications,
-      tapRouter: NotificationTapRouter(notifications),
-      appLock: lock,
-    );
+    return startTestApp(directory: directory, keyStore: store, appLock: lock);
   }
 
   setUp(() {

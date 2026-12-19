@@ -1,16 +1,25 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_typography.dart';
 import '../../core/constants/links.dart';
 import '../../core/constants/ui_constants.dart';
+import '../../shared/services/age_check.dart';
 import '../../shared/services/platform_bridge.dart';
 import '../../shared/widgets/action_row.dart';
 
 /// About On the Docket: the version, the licences, the privacy policy and
 /// the ways to get help or give feedback. Every link opens outside the
 /// app, in the browser or in Mail.
+///
+/// The contact and feedback links, Email Support, Report a Problem,
+/// Request a Feature and Vote on Features, wait for the [AgeCheck], and
+/// are off for anyone who may be under 13, and while no age range is
+/// shared where a law may require one.
 class AboutPage extends StatefulWidget {
   const AboutPage({super.key});
 
@@ -20,6 +29,20 @@ class AboutPage extends StatefulWidget {
 
 class _AboutPageState extends State<AboutPage> {
   late final Future<AppInfo> _info = PlatformBridge.appInfo();
+
+  /// What the age check found; null until it answers.
+  AgeFinding? _age;
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_checkAge());
+  }
+
+  Future<void> _checkAge() async {
+    final finding = await context.read<AgeCheck>().find();
+    if (mounted) setState(() => _age = finding);
+  }
 
   Future<void> _open(Uri uri) async {
     bool opened;
@@ -51,7 +74,23 @@ class _AboutPageState extends State<AboutPage> {
               label: label,
               onTap: uri == null ? null : () => _open(uri),
             );
-            // The links that send the versions wait for them.
+            // The contact and feedback links wait for the age check, and
+            // the ones that send a message also for the versions they send.
+            final contactAndFeedbackOn = switch (_age) {
+              AgeFinding.notChecked || AgeFinding.atLeast13 => true,
+              null || AgeFinding.mayBeUnder13 || AgeFinding.notShared => false,
+            };
+            final sends = contactAndFeedbackOn ? info : null;
+            final ageNote = switch (_age) {
+              null || AgeFinding.notChecked || AgeFinding.atLeast13 => null,
+              AgeFinding.mayBeUnder13 =>
+                'Your age range may be under 13, so the contact and feedback '
+                    'links are off. A parent or guardian can find help on the '
+                    'Support page.',
+              AgeFinding.notShared =>
+                'Your age range couldn’t be checked, so the contact and '
+                    'feedback links are off. Open About again to try again.',
+            };
             final rows = [
               link(
                 Icons.privacy_tip_outlined,
@@ -62,37 +101,37 @@ class _AboutPageState extends State<AboutPage> {
               link(
                 Icons.mail_outline,
                 'Email Support',
-                info == null
+                sends == null
                     ? null
                     : Links.emailSupport(
-                        appVersion: info.versionLabel,
-                        osVersion: info.osLabel,
+                        appVersion: sends.versionLabel,
+                        osVersion: sends.osLabel,
                       ),
               ),
               link(
                 Icons.bug_report_outlined,
                 'Report a Problem',
-                info == null
+                sends == null
                     ? null
                     : Links.reportProblem(
-                        appVersion: info.versionLabel,
-                        osVersion: info.osLabel,
+                        appVersion: sends.versionLabel,
+                        osVersion: sends.osLabel,
                       ),
               ),
               link(
                 Icons.lightbulb_outline,
                 'Request a Feature',
-                info == null
+                sends == null
                     ? null
                     : Links.requestFeature(
-                        appVersion: info.versionLabel,
-                        osVersion: info.osLabel,
+                        appVersion: sends.versionLabel,
+                        osVersion: sends.osLabel,
                       ),
               ),
               link(
                 Icons.how_to_vote_outlined,
                 'Vote on Features',
-                Links.feedback,
+                contactAndFeedbackOn ? Links.feedback : null,
               ),
               link(Icons.code, 'Source Code', Links.sourceCode),
               ActionRow(
@@ -117,6 +156,13 @@ class _AboutPageState extends State<AboutPage> {
                         'send it are off.',
                   _ => '',
                 }, style: const TextStyle(color: AppColors.textSecondary)),
+                if (ageNote != null) ...[
+                  const SizedBox(height: UIConstants.spacingXS),
+                  Text(
+                    ageNote,
+                    style: const TextStyle(color: AppColors.textSecondary),
+                  ),
+                ],
                 const SizedBox(height: UIConstants.spacingL),
                 for (final row in rows) ...[
                   row,

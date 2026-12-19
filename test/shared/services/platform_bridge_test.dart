@@ -132,4 +132,49 @@ void main() {
       'closeSheets': false,
     });
   });
+
+  test('sends the age gates to the age check', () async {
+    answer({'status': 'notRequired'});
+
+    await PlatformBridge.requestAgeRange([13, 16, 18]);
+
+    expect(calls.single.method, 'requestAgeRange');
+    expect(calls.single.arguments, {
+      'ageGates': [13, 16, 18],
+    });
+  });
+
+  test('reads each answer of the age check', () async {
+    Future<AgeRangeReply> reply(Map<String, Object> reply) {
+      answer(reply);
+      return PlatformBridge.requestAgeRange([13]);
+    }
+
+    expect(await reply({'status': 'notRequired'}), isA<AgeRangeNotRequired>());
+    expect(await reply({'status': 'unavailable'}), isA<AgeRangeUnavailable>());
+    expect(await reply({'status': 'declined'}), isA<AgeRangeDeclined>());
+    expect(
+      await reply({'status': 'shared', 'lowerBound': 16}),
+      isA<AgeRangeShared>().having((r) => r.lowerBound, 'lowerBound', 16),
+    );
+    expect(
+      await reply({'status': 'shared'}),
+      isA<AgeRangeShared>().having((r) => r.lowerBound, 'lowerBound', null),
+    );
+  });
+
+  test('an age check answer it doesn’t know throws', () async {
+    for (final reply in [
+      null,
+      {'status': 'unknown'},
+      {'status': 'shared', 'lowerBound': '16'},
+    ]) {
+      answer(reply);
+      await expectLater(
+        PlatformBridge.requestAgeRange([13]),
+        throwsA(isA<PlatformException>()),
+        reason: '$reply',
+      );
+    }
+  });
 }

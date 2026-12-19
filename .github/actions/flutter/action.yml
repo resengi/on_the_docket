@@ -1,0 +1,13 @@
+name: Flutter
+description: Installs the Flutter this repository builds with, from Flutter's own repository.
+
+runs:
+  using: composite
+  steps:
+    - name: Install Flutter
+      shell: bash
+      env:
+        FLUTTER_VERSION: 3.50.3
+      run: |
+        git clone --depth 1 --branch "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+        echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"

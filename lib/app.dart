@@ -20,6 +20,7 @@ import 'pages/shell/main_screen.dart';
 import 'providers/notification_provider.dart';
 import 'providers/settings_provider.dart';
 import 'shared/navigation/pending_navigation.dart';
+import 'shared/services/age_check.dart';
 import 'shared/services/change_flow.dart';
 import 'shared/services/ui_clock.dart';
 import 'shared/services/undo_service.dart';
@@ -30,11 +31,13 @@ class DocketRoot extends StatelessWidget {
   const DocketRoot({
     required this.controller,
     required this.notificationProvider,
+    required this.ageCheck,
     super.key,
   });
 
   final RootController controller;
   final NotificationProvider notificationProvider;
+  final AgeCheck ageCheck;
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
@@ -55,6 +58,7 @@ class DocketRoot extends StatelessWidget {
             ),
             ChangeNotifierProvider.value(value: notificationProvider),
             ChangeNotifierProvider.value(value: session.appLock),
+            Provider.value(value: ageCheck),
             Provider.value(value: session.recoveryKey),
             Provider.value(value: session.oldPlanners),
             Provider<PendingNavigations>.value(
@@ -94,7 +98,7 @@ class DocketRoot extends StatelessWidget {
 }
 
 /// The planner's app: its pages over one running [AppSession], with the
-/// app lock above them.
+/// app lock above them. Once the planner is open, it runs the [AgeCheck].
 class DocketApp extends StatefulWidget {
   const DocketApp({required this.session, this.intro, super.key});
 
@@ -108,39 +112,71 @@ class DocketApp extends StatefulWidget {
 }
 
 class _DocketAppState extends State<DocketApp> with WidgetsBindingObserver {
+  /// Whether the intro, if any, has ended.
+  bool _introEnded = false;
+
+  /// Whether this planner has started the age check.
+  bool _ageCheckStarted = false;
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    if (widget.intro case final intro?) {
-      WidgetsBinding.instance.addPostFrameCallback((_) => _showIntro(intro));
-    }
+    widget.session.appLock.addListener(_startAgeCheckIfDue);
+    WidgetsBinding.instance.addPostFrameCallback((_) => unawaited(_open()));
   }
 
   @override
   void dispose() {
+    widget.session.appLock.removeListener(_startAgeCheckIfDue);
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      _startAgeCheckIfDue();
+      return;
+    }
     // Any transition out of the foreground: pending timers won't survive
     // suspension, so run a queued notification sync while we still can.
     // `inactive` (not just `paused`) also covers force-quits from the app
     // switcher, which may never deliver `paused`.
-    if (state == AppLifecycleState.resumed) return;
     unawaited(widget.session.repository.flushPendingNotificationSync());
   }
 
-  void _showIntro(PlannerIntro intro) {
+  /// Shows the intro, if any, over the home screen, then lets the age
+  /// check start.
+  Future<void> _open() async {
+    if (widget.intro case final intro?) await _showIntro(intro);
+    _introEnded = true;
+    _startAgeCheckIfDue();
+  }
+
+  /// Starts the age check, once, when nothing of the planner's start is
+  /// over it: the intro has ended, the app lock is open, and the app is
+  /// active in the foreground. A sheet the check shows then shows over the
+  /// planner.
+  void _startAgeCheckIfDue() {
+    if (_ageCheckStarted || !_introEnded || !mounted) return;
+    if (widget.session.appLock.locked) return;
+    if (WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed) {
+      return;
+    }
+    _ageCheckStarted = true;
+    unawaited(context.read<AgeCheck>().find());
+  }
+
+  /// Shows [intro], completing when it ends.
+  Future<void> _showIntro(PlannerIntro intro) async {
     final navigator = widget.session.navigatorKey.currentState;
     if (navigator == null) return;
     switch (intro) {
       case ShowNewKey(:final replacement):
-        unawaited(_showUnseenKey(navigator, replacement: replacement));
+        await _showUnseenKey(navigator, replacement: replacement);
       case ReviewBackup(:final document):
-        unawaited(_reviewBackup(navigator.context, document));
+        await _reviewBackup(navigator.context, document);
       case KeyNotReplaced():
         ScaffoldMessenger.of(navigator.context).showSnackBar(
           const SnackBar(content: Text(AppStrings.keyNotReplaced)),
